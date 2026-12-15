@@ -28,7 +28,7 @@ The workflow writes the effective `config.json` into the temporary upstream chec
 
 ## Activate and download
 
-1. Set `main` as the fork's default branch and initialize the fork's `variable` branch at the upstream commit. Archive the previous fork tip before changing `variable`.
+1. Set `main` as the fork's default branch and initialize the fork's `variable` branch at the upstream commit.
 2. Set the repository secret `FORK_SYNC_TOKEN` to a token with write access to this repository's contents and workflow files. Synchronizing `variable` can bring in changes to upstream workflows.
 3. Open **Actions → Fork Sync and Custom Build** and run it on `main` for the initial build.
 4. Download the font ZIP files from **Releases**, under **Custom fonts**. Custom builds are regular releases marked **Latest**.
