@@ -47,6 +47,6 @@ When adapting another Scoop manifest, update its version detection, download tag
 - A published release marks that pair as successful. Runs skip an already published pair and retry incomplete drafts. Select **force_build** to rebuild a published pair.
 - Keep custom commits on `main`. A non-fast-forward update to `variable` stops the workflow before building. Compare the branch tips and resolve the divergence before rerunning.
 - Failed builds retain configuration and available feature diagnostics as an Actions artifact for 14 days. Full logs remain in the workflow run.
-- The workflow uses the upstream uv lockfile with Python 3.12. FontForge is installed only when the selected Nerd Font configuration requires Font Patcher.
+- The workflow uses the upstream uv lockfile and Python version. FontForge is installed only when the selected Nerd Font configuration requires Font Patcher.
 
 If an upstream configuration change causes validation to fail, update the overrides and rerun the workflow.
