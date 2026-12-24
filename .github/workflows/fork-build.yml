@@ -69,7 +69,7 @@ jobs:
           if [[ "$FORCE_BUILD" == 'true' ]]; then
             args+=(--force)
           fi
-          python -m scripts.fork_build prepare --source ../upstream "${args[@]}"
+          python3 -m scripts.fork_build prepare --source ../upstream "${args[@]}"
 
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         if: steps.prepare.outputs.needs_build == 'true'
@@ -167,7 +167,10 @@ jobs:
               --title "Custom fonts (${UPSTREAM_SHA:0:12} / ${FORK_SHA:0:12})" \
               --notes-file "$RUNNER_TEMP/custom-release-notes.md"
           fi
-          gh release upload "$RELEASE_TAG" "${archives[@]}" \
-            config.json fork-build.json fonts/build-config.json --clobber
+          upload_files=("${archives[@]}" config.json fork-build.json)
+          if [[ -f fonts/build-config.json ]]; then
+            upload_files+=(fonts/build-config.json)
+          fi
+          gh release upload "$RELEASE_TAG" "${upload_files[@]}" --clobber
           gh release edit "$RELEASE_TAG" --draft=false --prerelease=false --latest \
             --notes-file "$RUNNER_TEMP/custom-release-notes.md"

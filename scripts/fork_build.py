@@ -27,12 +27,33 @@ def _read_object(path: Path) -> dict[str, Any]:
     return data
 
 
-def _merge_config(base: dict[str, Any], overrides: dict[str, Any]) -> dict[str, Any]:
+def _merge_config(
+    base: dict[str, Any], overrides: dict[str, Any], *, path: str = ""
+) -> dict[str, Any]:
     merged = copy.deepcopy(base)
+    validate_keys = bool(base)
     for key, value in overrides.items():
-        if isinstance(value, dict) and isinstance(merged.get(key), dict):
-            merged[key] = _merge_config(merged[key], value)
+        full_key = f"{path}.{key}" if path else key
+        if validate_keys and key not in base:
+            raise ValueError(
+                f"Unknown override key {full_key!r}: not present in upstream config.json"
+            )
+        existing = merged.get(key)
+        if isinstance(value, dict):
+            if existing is not None and not isinstance(existing, dict):
+                raise ValueError(
+                    f"Type mismatch for override key {full_key!r}: "
+                    f"expected {type(existing).__name__}, got dict"
+                )
+            merged[key] = _merge_config(
+                existing if isinstance(existing, dict) else {}, value, path=full_key
+            )
         else:
+            if isinstance(existing, dict):
+                raise ValueError(
+                    f"Type mismatch for override key {full_key!r}: "
+                    f"expected dict, got {type(value).__name__}"
+                )
             merged[key] = copy.deepcopy(value)
     return merged
 

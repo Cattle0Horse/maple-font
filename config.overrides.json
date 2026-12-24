@@ -1,4 +1,5 @@
 {
+  "use_hinted": true,
   "feature_freeze": {
     "cv01": "enable",
     "cv03": "enable",
